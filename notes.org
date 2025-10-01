@@ -3,3 +3,8 @@
 <2025-09-24 Wed 21:16>
 pp. 136~
 
+** Setup
+#+begin_src shell
+  sqlite3 passwd.db < passwd_dbinit.sq3
+#+end_src
+
