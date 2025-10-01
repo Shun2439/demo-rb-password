@@ -3,5 +3,8 @@ create table accounts(
     salt varchar(40),
     hashed varchar(70),
     algo char(5),
-    last_login_at datetime
+    last_login_at varchar(19)
 );
+
+# 2025:10:01:16:50:23
+# 19

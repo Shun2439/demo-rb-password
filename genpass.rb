@@ -39,7 +39,7 @@ algorithm = "1"
 r = Random.new
 salt = Digest::SHA256.hexdigest(r.bytes(20))
 hashed = Digest::SHA256.hexdigest(passwd + salt)
-last_login_at = DateTime.now
+last_login_at = Time.now.strftime("%Y:%m:%d:%H:%M:%S")
 
 puts "salt = #{salt}"
 puts "username = #{username}"

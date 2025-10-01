@@ -44,11 +44,11 @@ puts "--- TRIAL ---"
 puts "username = #{trial_username}"
 puts "passwd = #{trial_passwd}"
 puts "hashed passwd = #{trial_hashed}"
-puts "last_login_at = #{DateTime.now}"
+puts "last_login_at = #{Time.now.strftime("%Y:%m:%d:%H:%M:%S")}"
 puts ""
 
 if db_hashed == trial_hashed
-  a.last_login_at = DateTime.now
+  a.last_login_at = Time.now.strftime("%Y:%m:%d:%H:%M:%S")
   a.save
   puts "Login Success"
 else
