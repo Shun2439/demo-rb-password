@@ -15,11 +15,11 @@ def show_table
 end
 
 username = "coelacanth"
-rawpasswd = "ikitakaseki"
+passwd = "ikitakaseki"
 
 if ARGV.length == 3 && ARGV[0] == "--add"
   username = ARGV[1]
-  rawpasswd = ARGV[2]
+  passwd = ARGV[2]
 end
 
 if ARGV.length == 2 && ARGV[0] == "--delete"
@@ -38,19 +38,22 @@ end
 algorithm = "1"
 r = Random.new
 salt = Digest::SHA256.hexdigest(r.bytes(20))
-hashed = Digest::SHA256.hexdigest(rawpasswd + salt)
+hashed = Digest::SHA256.hexdigest(passwd + salt)
+last_login_at = DateTime.now
 
 puts "salt = #{salt}"
 puts "username = #{username}"
-puts "raw passwd = #{rawpasswd}"
+puts "passwd = #{passwd}"
 puts "algorithm = #{algorithm}"
 puts "hashed = #{hashed}"
+puts "last_login_at = #{last_login_at}"
 
 s = Account.new
 s.id = username
 s.salt = salt
 s.hashed = hashed
 s.algo = algorithm
+s.last_login_at = last_login_at
 s.save
 
 show_table

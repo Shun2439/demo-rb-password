@@ -1,0 +1,7 @@
+create table accounts(
+    id char(20) primary key,
+    salt varchar(40),
+    hashed varchar(70),
+    algo char(5),
+    last_login_at datetime
+);
